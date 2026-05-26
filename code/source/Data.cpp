@@ -12,13 +12,15 @@ namespace Halib::Data
 		{
 			std::cerr << "COULD NOT LOAD ASSET \"" << path << "\". Idk why, though..." << std::endl;
 		}
-		std::unique_ptr<Hall::Color[]> data((Hall::Color*)bmp.data);
+		Hall::Color* imgdata = new Hall::Color[bmp.width * bmp.height];
+		memcpy(imgdata, bmp.data, bmp.width * bmp.height * sizeof(Hall::Color));
+		std::unique_ptr<Hall::Color[]> data(imgdata);
 		
 		std::shared_ptr<Image> image = std::make_shared<Image>();
 		image->SetData(std::move(data));
 		image->width = bmp.width;
 		image->height = bmp.height;
-		//bmpread_free(&bmp); //We don't call free anymore because that would delete the loaded data
+		bmpread_free(&bmp);
 
 		return image;
 	}
