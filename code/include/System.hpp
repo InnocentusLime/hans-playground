@@ -13,6 +13,7 @@ namespace Halib::System
 	/// @brief Renders an image at the given position. Origin is top left
 	void Render(const std::shared_ptr<Data::Image> image, short x, short y);
 	void Render(const std::shared_ptr<Data::Image> image, short x, short y, bool flipX, bool flipY);
+	void Render(const std::shared_ptr<Data::Image> image, short x, short y, short subW, short subH);
 
 	/// @brief Sets the whole screen to the given color
 	void Clear(Hall::Color color);

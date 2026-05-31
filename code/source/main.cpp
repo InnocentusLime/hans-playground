@@ -34,6 +34,8 @@ int main()
 		System::Clear(Data::CreateColor(0, 0, 0, 1));
 		System::Render(image, 140, 60);
 		System::Render(image, 140+140, 60, true, false);
+		System::Render(image, 140 + 140, 60 + 140, true, true);
+		System::Render(image, 140, 60 + 140, false, true);
 		//RENDER CODE END
 
 		std::cout << Halib::Time::GetDeltaTime() << std::endl;
