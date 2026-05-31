@@ -87,32 +87,13 @@ namespace Halib::System
 
 	void Render(const std::shared_ptr<Data::Image> image, short x, short y)
 	{
-		//DESKTOP ONLY:
-		//GetData sets wasDataRequested to true, thereby forcing the image data to be sent every render to the GPU.
-		//In this case, we can garantuee that we will not change the image data, so it is save to set wasDataRequested
-		//to its old state
-	    bool wasDataRequested = image->wasDataRequested;
 		Hall::Color* data = (Hall::Color*)image->GetData();
-		image->wasDataRequested = wasDataRequested;
 
 		//Wait until GPU is available
 		while (Hall::GetIsGPUBusy())
 		;
 
 		Hall::SetImage(data, image->width, image->height);
-#ifdef DESKTOP
-		//These checks have to happen after the first call to SetImage for any given image
-		if(image->wasDataRequested)
-		{
-			Hall::UpdateRaylibTexture((Hall::Color*)image->GetData(), image->width, image->height);
-		} 
-		else if(image->wasDataSet)
-		{
-			Hall::UpdateRaylibTexture((Hall::Color*)image->GetData(), image->width, image->height);
-			image->wasDataSet = false;
-			image->wasDataRequested = false;
-		}
-#endif
 		Hall::SetColorTable(Hall::CTType::NONE);
         Hall::SetColorSource(Hall::MEMORY);
 	    Hall::SetExcerpt(0,0, image->width, image->height);
@@ -120,6 +101,24 @@ namespace Halib::System
 	    Hall::SetFlip(false, false);
 	    Hall::SetScreenPosition(x, y);
 	    Hall::Draw();
+	}
+
+	void Render(const std::shared_ptr<Data::Image> image, short x, short y, bool flipX, bool flipY)
+	{
+		Hall::Color* data = (Hall::Color*)image->GetData();
+
+		//Wait until GPU is available
+		while (Hall::GetIsGPUBusy())
+			;
+
+		Hall::SetImage(data, image->width, image->height);
+		Hall::SetColorTable(Hall::CTType::NONE);
+		Hall::SetColorSource(Hall::MEMORY);
+		Hall::SetExcerpt(0, 0, image->width, image->height);
+		Hall::SetScale(1, 1);
+		Hall::SetFlip(flipX, flipY);
+		Hall::SetScreenPosition(x, y);
+		Hall::Draw();
 	}
 
 	void Clear(Hall::Color color)

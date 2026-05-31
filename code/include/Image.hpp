@@ -32,7 +32,5 @@ namespace Halib::Data
 		
 	private:
 		std::unique_ptr<Hall::Color[]> data;
-		bool wasDataRequested = false;
-		bool wasDataSet = false;
 	};
 } // namespace Halib::Data

@@ -26,13 +26,14 @@ int main()
 
 	auto image = Data::LoadImage("assets/byterLogo.bmp");
 	
-	System::ShowCoolTitle(image, 140, 60);
+	//System::ShowCoolTitle(image, 140, 60);
 
 	while(!Hall::ShouldClose())
 	{
 		//RENDER CODE
 		System::Clear(Data::CreateColor(0, 0, 0, 1));
 		System::Render(image, 140, 60);
+		System::Render(image, 140+140, 60, true, false);
 		//RENDER CODE END
 
 		std::cout << Halib::Time::GetDeltaTime() << std::endl;
