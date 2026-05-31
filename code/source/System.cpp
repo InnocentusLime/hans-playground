@@ -133,7 +133,7 @@ namespace Halib::System
 		Hall::SetColorTable(Hall::CTType::NONE);
 		Hall::SetColorSource(Hall::MEMORY);
 		Hall::SetExcerpt(0, 0, w, h);
-		Hall::SetScale(1, 1);
+		Hall::SetScale(-2, 4);
 		Hall::SetFlip(false, false);
 		Hall::SetScreenPosition(x, y);
 		Hall::Draw();
