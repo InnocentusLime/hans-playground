@@ -102,7 +102,7 @@ namespace Halib::System
 	    Hall::SetScreenPosition(x, y);
 	    Hall::Draw();
 	}
-
+	
 	void Render(const std::shared_ptr<Data::Image> image, short x, short y, bool flipX, bool flipY)
 	{
 		Hall::Color* data = (Hall::Color*)image->GetData();
@@ -117,6 +117,24 @@ namespace Halib::System
 		Hall::SetExcerpt(0, 0, image->width, image->height);
 		Hall::SetScale(1, 1);
 		Hall::SetFlip(flipX, flipY);
+		Hall::SetScreenPosition(x, y);
+		Hall::Draw();
+	}
+
+	void Render(const std::shared_ptr<Data::Image> image, short x, short y, short w, short h)
+	{
+		Hall::Color* data = (Hall::Color*)image->GetData();
+
+		//Wait until GPU is available
+		while (Hall::GetIsGPUBusy())
+			;
+
+		Hall::SetImage(data, image->width, image->height);
+		Hall::SetColorTable(Hall::CTType::NONE);
+		Hall::SetColorSource(Hall::MEMORY);
+		Hall::SetExcerpt(0, 0, w, h);
+		Hall::SetScale(1, 1);
+		Hall::SetFlip(false, false);
 		Hall::SetScreenPosition(x, y);
 		Hall::Draw();
 	}
