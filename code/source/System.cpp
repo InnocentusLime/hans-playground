@@ -4,6 +4,8 @@
 #include "Data.hpp"
 #include <iostream>
 
+#include <cassert>
+
 namespace Halib::System
 {
 	static float time1;
@@ -117,6 +119,22 @@ namespace Halib::System
 		Hall::SetExcerpt(0, 0, image->width, image->height);
 		Hall::SetScale(1, 1);
 		Hall::SetFlip(flipX, flipY);
+		Hall::SetScreenPosition(x, y);
+		Hall::Draw();
+	}
+
+	void RenderDum(short x, short y) {
+		//Wait until GPU is available
+		while (Hall::GetIsGPUBusy())
+			;
+
+		Hall::Color tbl[4] = { 0xF801, 0x07C1, 0x003F, 0x0000 };
+		uint16_t img[1] = { 0xAAAA };
+
+		Hall::SetColorTable(Hall::CTType::BIT_1, tbl);
+		Hall::SetImage((Hall::IndexContainer*)img, 4, 4);
+		Hall::SetExcerpt(0, 0, 4, 4);
+		Hall::SetFlip(false, false);
 		Hall::SetScreenPosition(x, y);
 		Hall::Draw();
 	}

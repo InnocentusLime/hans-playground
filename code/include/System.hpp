@@ -14,6 +14,7 @@ namespace Halib::System
 	void Render(const std::shared_ptr<Data::Image> image, short x, short y);
 	void Render(const std::shared_ptr<Data::Image> image, short x, short y, bool flipX, bool flipY);
 	void Render(const std::shared_ptr<Data::Image> image, short x, short y, short subW, short subH);
+	void RenderDum(short x, short y);
 
 	/// @brief Sets the whole screen to the given color
 	void Clear(Hall::Color color);
